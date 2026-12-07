@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ebene_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ebene_user
+      POSTGRES_PASSWORD: ebene_password
+      POSTGRES_DB: ebene_cuisine
+    ports:
+      - "5432:5432"
+    volumes:
+      - ebene_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ebene_pgdata:
